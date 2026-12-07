@@ -6,7 +6,12 @@ import mongoose from 'mongoose';
 // Saare products laao
 export const getProducts = async (req, res) => {
   // find() bina condition ke = collection ke saare documents
-  const products = await Product.find();
+  const search=req.query.search || '';
+
+  const filter={
+    title:{$regex:search, $options:'i'}
+  }
+  const products = await Product.find(filter);
 
   // frontend ko JSON bhejo
   res.json(products);
