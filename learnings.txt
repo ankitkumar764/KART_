@@ -1,0 +1,16 @@
+Flow toh Yahi rahega isiko implement karna hai
+
+{URL aaya → app.js → route → (middleware) → controller → model → MongoDB}
+
+
+<middleware>
+    {pehle notfound wala dekh}
+
+    ->app.use(notfound) sabse last e kyuki agar koi route mismatch then ye chala
+    ->jo hum ye message print karwayega route not found isliye last me route kisi
+      use se match nhi karega toh yahi khelega
+
+     { errohandler wala}
+
+     ->ye notfound se bhi last me jayega kyuki route missmatch hota toh wahi rokta
+     ->ye bas error jo threw hoga usko pakad ke bas ek message dega
